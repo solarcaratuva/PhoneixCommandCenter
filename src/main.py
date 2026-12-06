@@ -71,7 +71,7 @@ def run_server(args):
         print(f"[VERIFICATION] Commit date: {commit_date}")
         
         # List DBC files in the submodule
-        dbc_files = [f for f in os.listdir(submodule_path) if f.endswith('.dbc')]
+        dbc_files = [f for f in os.listdir(submodule_path) if os.path.splitext(f)[1].lower() == '.dbc']
     else:
         print("[VERIFICATION] Submodule directory not found!")
         
@@ -83,7 +83,7 @@ def run_server(args):
     database_path = f"./CANDatabases/can_database_{timestamp}.db"
     if args.outputDB:
         database_path = args.outputDB[0]
-    if not database_path.endswith(".db"):
+    if os.path.splitext(database_path)[1].lower() != ".db":
         print("[STARTUP] Error: Need to specify a .db file for the output database")
         sys.exit()
 

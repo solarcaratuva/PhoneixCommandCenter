@@ -55,7 +55,7 @@ The no-argument command starts the legacy setup UI, not the React development se
 
 ## Legacy Logger UI
 
-Running `python3 src/main.py` without arguments starts the setup UI on port `5499`. It lets you choose the log type, input file, output database, and DBC branch before launching the backend on port `5500`. Required input files are `.log` or `.txt` for `pastlog` and `mock_livelog`, and `.db` for `db`.
+Running `python3 src/main.py` without arguments starts the setup UI on port `5499`. It lets you choose the log type, input file, output database, and DBC branch before launching the backend on port `5500`. Required input files are `.log` or `.txt` for `pastlog` and `mock_livelog`, and `.db` for `db`; these extensions are matched case-insensitively.
 
 The legacy logger includes three views:
 

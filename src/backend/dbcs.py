@@ -12,7 +12,11 @@ def load_dbc_files() -> None:
     
     global DBCs
     dbc_files = os.listdir("./resources/CAN-messages/")
-    DBCs = [ct.db.load_file(f"./resources/CAN-messages/{file}") for file in dbc_files if file.endswith(".dbc")]
+    DBCs = [
+        ct.db.load_file(f"./resources/CAN-messages/{file}")
+        for file in dbc_files
+        if os.path.splitext(file)[1].lower() == ".dbc"
+    ]
     # DBCs takes the files from DBC_FILES and turns each file into a DBC Object that has functions to access can msg types
 
 
