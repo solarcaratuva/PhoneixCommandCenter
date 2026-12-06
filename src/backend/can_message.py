@@ -1,6 +1,5 @@
-from . import dbcs
-from typing import Any
-from cantools.database.can import database
+import backend.dbcs as dbcs
+
 
 class CanMessage:
     def __init__(self, name: str, id: int, signals: dict, timestamp: float):
@@ -14,7 +13,7 @@ class CanMessage:
 
 
 @staticmethod
-def decode_message(id: int, data: bytes, timestamp: float) -> CanMessage | None:
+def decode_message(id: int, data: bytes, timestamp: float) -> CanMessage:
     """
     Decodes the message using previously generated DBCs object
 
@@ -32,21 +31,16 @@ def decode_message(id: int, data: bytes, timestamp: float) -> CanMessage | None:
     decoded_message = None  # dictionary of signals to return
 
     for db in dbcs.DBCs:
-        # Pylance type checking workaround 
-        db_obj: Any = db
-
-        for msg in db_obj.messages:
+        for msg in db.messages:
             if msg.frame_id == id:
                 name = msg.name
-                decoded_message = db_obj.decode_message(id, data)
+                decoded_message = db.decode_message(id, data)
                 break
         if decoded_message is not None:
             break
 
     # if decoded message was not associated with a definition from DBCs, return None
     if decoded_message is None:
-        return None
-    if name is None:
         return None
 
     return CanMessage(name, id, decoded_message, timestamp)

@@ -1,12 +1,7 @@
-import './App.css'
-import DashboardWrapper from './dashboard'
+import Dashboard from "./components/DashboardCard/Dashboard"
 
 function App() {
-  return (
-    <>
-      <DashboardWrapper />
-    </>
-  )
+  return <Dashboard />
 }
 
 export default App

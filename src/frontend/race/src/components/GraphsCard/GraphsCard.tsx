@@ -1,7 +1,7 @@
 import React from "react";
 import "./GraphsCard.css";
 
-export default function GraphsCard({ graphData } : {graphData : any}) {
+export default function GraphsCard({ graphData }) {
   return (
     <div className="card card-full">
       <h3>Interactive Graphs</h3>
