@@ -1,4 +1,4 @@
-import queue
+import queue as queue_module
 import time
 from backend.can_message import CanMessage, decode_message
 from backend.db_connection import DbConnection
@@ -6,7 +6,7 @@ import backend.alert_checker as alertChecker
 from backend.sockio.can_stream import publish_can_frame
 
 # shared queue among all producers and this consumer, CanMessage objects
-queue = queue.Queue()
+queue = queue_module.Queue()
 
 # Time in seconds to wait before consuming all data from the queue each loop. This is done to prevent excessive database writes
 LOOP_TIME = 0.5

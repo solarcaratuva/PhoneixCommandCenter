@@ -13,7 +13,7 @@ class CanMessage:
 
 
 @staticmethod
-def decode_message(id: int, data: bytes, timestamp: float) -> CanMessage:
+def decode_message(id: int, data: bytes, timestamp: float) -> CanMessage | None:
     """
     Decodes the message using previously generated DBCs object
 
@@ -31,16 +31,16 @@ def decode_message(id: int, data: bytes, timestamp: float) -> CanMessage:
     decoded_message = None  # dictionary of signals to return
 
     for db in dbcs.DBCs:
-        for msg in db.messages:
+        for msg in getattr(db, "messages", ()):
             if msg.frame_id == id:
                 name = msg.name
-                decoded_message = db.decode_message(id, data)
+                decoded_message = getattr(db, "decode_message")(id, data)
                 break
         if decoded_message is not None:
             break
 
     # if decoded message was not associated with a definition from DBCs, return None
-    if decoded_message is None:
+    if decoded_message is None or name is None:
         return None
 
     return CanMessage(name, id, decoded_message, timestamp)

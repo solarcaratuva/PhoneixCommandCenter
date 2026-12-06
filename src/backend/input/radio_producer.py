@@ -2,11 +2,12 @@ from serial import Serial
 import serial.tools.list_ports
 import re
 import time
+from typing import Optional
 from cobs import cobs
 import backend.input.consumer as consumer
 
 
-def get_correct_port() -> str:
+def get_correct_port() -> Optional[str]:
     """ Finds the radio's port"""
 
     ports = serial.tools.list_ports.comports()

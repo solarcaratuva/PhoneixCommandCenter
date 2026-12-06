@@ -14,7 +14,7 @@ msIncrementer = 0
 secondsPrevious = None
 
 
-def parse_line(log_line: str) -> tuple[int, bytes, float]:
+def parse_line(log_line: str) -> tuple[int, bytes, float] | None:
     global msIncrementer, secondsPrevious
 
     match = pattern.search(log_line)
